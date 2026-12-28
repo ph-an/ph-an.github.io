@@ -331,11 +331,11 @@ h3 {
 .publication p.blurb { color: #1f1c18; }
 
 /* Experience */
-.job { display: grid; grid-template-columns: 3.5em 1fr auto; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
+.job { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
 .job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
 .job b { font-size: 1.1em; }
-.job .when, .job .what, .course .group { color: #6d6555; }
-.job .side { text-align: right; }
+.job .when, .course .group { color: #6d6555; }
+.job .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
@@ -356,8 +356,7 @@ h3 {
   .button { font-size: 1em; margin-right: 0.8em; }
   .thumbnail { width: 100%; max-width: 260px; float: none; margin-bottom: 0.8em; }
   .project-description { width: 100%; float: none; }
-  .job { grid-template-columns: 3.5em 1fr; }
-  .job .side { grid-column: 2; text-align: left; }
+  .job .role { flex-direction: column; }
   .photo { width: 48%; }
   .course { grid-template-columns: 7em 1fr; }
   .course .group, .course .note { grid-column: 1 / -1; }
