@@ -370,6 +370,7 @@ h3 {
   #main { width: auto; padding: 0 20px; }
   #intro { padding-top: 2em; flex-direction: column-reverse; }
   #intro-text { width: auto; }
+  #intro-text p br { display: none; }
   #intro-image { margin: 0; }
   .button { font-size: 1em; margin-right: 0.8em; }
   .thumbnail { width: 100%; max-width: 260px; float: none; margin-bottom: 0.8em; }
