@@ -55,7 +55,7 @@ table {
 }
 
 #main {
-  width: 60em;
+  width: 62.5em;
   margin: 0px auto;
   position: relative;
   min-height: 100vh;
@@ -97,7 +97,7 @@ h1 {
 }
 
 #intro-text {
-  width: 46em;
+  width: 48.5em;
   float: left;
 }
 
@@ -358,14 +358,14 @@ h3 {
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
 .photo a, .photo a:hover { border: none; }
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 0.4em; }
-.course { display: grid; grid-template-columns: 11em 6em 1fr; line-height: 1.5em; margin-top: 0.4em; }
+.course { display: grid; grid-template-columns: 10.4em 5.4em 1fr; line-height: 1.5em; margin-top: 0.4em; }
 
 .by { color: #857a67; }
 .course .note { grid-column: 2 / -1; }
 .course sup { font-size: 0.75em; line-height: 0; vertical-align: 0.4em; color: #857a67; }
 
 /* Phones (the original template is fixed at 1000px) */
-@media (max-width: 1000px) {
+@media (max-width: 1040px) {
   #main { width: auto; padding: 0 20px; }
   #intro { padding-top: 2em; flex-direction: column-reverse; }
   #intro-text { width: auto; }
