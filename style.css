@@ -318,6 +318,7 @@ h3 {
 }
 .profile-links a[href*="linkedin"] { background: #0077b5; }
 .profile-links a[href*="github"] { background: #24292f; }
+.profile-links a[href*="scholar"] { background: #356ac3; }
 .profile-links a[href^="mailto"] { background: #e77500; color: #000; }
 .profile-links a[href]:hover { background: #fff; color: #b85e00; }
 .profile-links i { font-style: normal; margin-right: 0.4em; }
