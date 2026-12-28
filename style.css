@@ -336,6 +336,11 @@ h3 {
 .job b { font-size: 1.1em; }
 .job .when, .course .group { color: #6d6555; }
 .job .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; }
+/* Several roles at one place: a divider above each role */
+.multi { padding-bottom: 0.6em; }
+.multi .role { border-top: 1px solid #d9d0bf; padding: 0.5em 0; }
+.multi .role:first-of-type { margin-top: 0.5em; }
+.multi .role span:first-child { font-weight: 600; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
