@@ -316,10 +316,10 @@ h3 {
   font-weight: 500; color: #fff; text-decoration: none;
   border: 1px solid #000; box-shadow: 3px 3px 0 1px rgba(0, 0, 0, 0.5);
 }
-.profile-links .linkedin { background: #0077b5; }
-.profile-links .github { background: #24292f; }
-.profile-links .email { background: #e77500; color: #000; }
-.profile-links a:hover { background: #fff; color: #b85e00; }
+.profile-links a[href*="linkedin"] { background: #0077b5; }
+.profile-links a[href*="github"] { background: #24292f; }
+.profile-links a[href^="mailto"] { background: #e77500; color: #000; }
+.profile-links a[href]:hover { background: #fff; color: #b85e00; }
 .profile-links i { font-style: normal; margin-right: 0.4em; }
 
 /* Still image that swaps to a GIF on hover */
@@ -334,14 +334,18 @@ h3 {
 .job { display: grid; grid-template-columns: 3.5em 1fr auto; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
 .job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
 .job b { font-size: 1.1em; }
-.job .when, .job .what, .course .who { color: #6d6555; }
+.job .when, .job .what, .course .group { color: #6d6555; }
 .job .side { text-align: right; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
 .photo a, .photo a:hover { border: none; }
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 0.4em; }
-.course { display: grid; grid-template-columns: 11em 6em 1fr; line-height: 1.5em; margin-top: 0.4em; }
+.course { display: grid; grid-template-columns: 11em 7em 1fr; line-height: 1.5em; margin-top: 0.4em; }
+
+.by { color: #857a67; }
+.course .note { grid-column: 2 / -1; }
+.course sup { font-size: 0.75em; line-height: 0; vertical-align: 0.4em; color: #857a67; }
 
 /* Phones (the original template is fixed at 1000px) */
 @media (max-width: 920px) {
@@ -355,8 +359,9 @@ h3 {
   .job { grid-template-columns: 3.5em 1fr; }
   .job .side { grid-column: 2; text-align: left; }
   .photo { width: 48%; }
-  .course { grid-template-columns: 5.5em 1fr; }
-  .course .group { grid-column: 1 / -1; }
+  .course { grid-template-columns: 7em 1fr; }
+  .course .group, .course .note { grid-column: 1 / -1; }
+  .course .group:not(:empty) { margin-top: 0.8em; }
   #footer { position: static; }
 }
 @media (hover: none) { .thumbnail .gif { opacity: 1; } }
