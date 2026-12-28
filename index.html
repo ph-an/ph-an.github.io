@@ -4,7 +4,7 @@
     <title>Tommy Phan</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Tommy Phan, computer science student at Princeton. Research, experience, life and coursework.">
+    <meta name="description" content="Tommy Phan, computer science student at Princeton. Research, experience and coursework.">
 
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -62,7 +62,7 @@
       <div id="filters" class="button-group">
         <button class="button is-checked" data-filter=".publication">Research</button>
         <button class="button" data-filter=".experience">Experience</button>
-        <button class="button" data-filter=".life">Life</button>
+        <!-- <button class="button" data-filter=".life">Life</button> -->
         <button class="button" data-filter=".coursework">Coursework</button>
       </div>
 
@@ -144,13 +144,14 @@
           </div>
         </div>
 
-        <!-- Life -->
+        <!-- Life (hidden for now: uncomment this block and the Life button above to bring it back)
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Vietnamese Students Association"><img src="images/photo.svg" alt=""></a>Vietnamese Students Association</div>
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Something I cooked"><img src="images/photo.svg" alt=""></a>Something I cooked</div>
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Tennis"><img src="images/photo.svg" alt=""></a>Tennis</div>
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Share My Meals"><img src="images/photo.svg" alt=""></a>Share My Meals</div>
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Friends"><img src="images/photo.svg" alt=""></a>Friends</div>
         <div class="list-item life photo" data-category="life"><a class="glightbox" href="images/photo.svg" data-gallery="life" data-title="Home"><img src="images/photo.svg" alt=""></a>Home</div>
+        -->
 
         <!-- Coursework -->
         <div class="list-item coursework course" data-category="coursework"><span class="group">Computational Biology</span><span>QCB551<sup>&dagger;</sup></span><span>Introduction to Genomics and Computational Molecular Biology <span class=by>by Joshua Akey, Mona Singh</span></span></div>
@@ -206,6 +207,7 @@
       function update_isotope() {
         // Retrieve cached button click.
         var defaultFilterValue = localStorage.getItem('filterValue');
+        if (!$('#filters button').filter(function() { return $(this).attr('data-filter') == defaultFilterValue; }).length) defaultFilterValue = null; // saved tab no longer exists
         if (defaultFilterValue == null) {  // || defaultFilterValue === ".publication"
           defaultFilterValue = ".publication"
         }
