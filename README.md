@@ -5,8 +5,8 @@ Plain HTML and CSS, so there's nothing to build. Open `index.html` to preview it
 ## Editing
 - **Text:** edit `index.html`. Each tab is a run of `list-item` blocks, labelled with a comment.
 - **Your photo:** add it to `images/` and point the `intro-image` tag at it.
-- **Project GIFs:** each project has two images. The first is the still, and the one with `class="gif"` plays on hover.
-- **Photo galleries:** links that share a `data-gallery` name open together. Copy one to add a photo.
+- **Experience logos:** square images named `images/logo-*.png`.
+- **Life photos:** each photo is a link and an image pointing at the same file in `images/`.
 
 ## Credits
 - Template: [Andy Zeng](https://github.com/andyzeng/andyzeng.github.io), itself inspired by [Jon Barron](https://jonbarron.info/)

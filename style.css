@@ -311,12 +311,12 @@ h3 {
 
 /* Profile links */
 .profile-links { display: flex; flex-wrap: wrap; gap: 0.7em; margin-top: 1.5em; }
-.profile-links a, .photos {
+.profile-links a {
   color: #1f1c18; text-decoration: none;
   display: inline-block; padding: 0.35em 0.9em; font-weight: 600; background: #f4f0e8;
   border: 1.5px solid #1f1c18; border-radius: 6px; box-shadow: 3px 3px 0 #1f1c18;
 }
-.profile-links a:hover, .photos:hover { background: #b85e00; border: 1.5px solid #b85e00; color: #fff; }
+.profile-links a:hover { background: #b85e00; border: 1.5px solid #b85e00; color: #fff; }
 .profile-links i { font-style: normal; margin-right: 0.4em; }
 
 /* Still image that swaps to a GIF on hover */
@@ -329,12 +329,10 @@ h3 {
 
 /* Experience */
 .job { display: grid; grid-template-columns: 3.5em 1fr auto; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
-.job > img { width: 3.5em; height: 3.5em; border-radius: 6px; }
+.job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
 .job b { font-size: 1.1em; }
 .job .when, .job .what, .course .who { color: #6d6555; }
 .job .side { text-align: right; }
-.photos { margin-top: 0.8em; font-size: 0.9em; }
-.more-photos { display: none; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
