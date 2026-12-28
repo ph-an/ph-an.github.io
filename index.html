@@ -25,8 +25,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
+    <!-- Use the saved light/dark choice before anything is drawn -->
+    <script>try { if (localStorage.getItem('theme') == 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+
     <!-- Custom Style -->
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
   </head>
 
   <body id="body">
@@ -43,6 +46,7 @@
             <a href="https://github.com/ph-an"><i class="fa-brands fa-github"></i>GitHub</a>
             <a href="https://scholar.google.com/citations?user=pg2JusMAAAAJ&hl=en"><i class="ai ai-google-scholar"></i>Google Scholar</a>
             <a href="mailto:tommyphan@princeton.edu"><i class="fa-solid fa-envelope"></i>Email</a>
+            <button type="button" id="theme-toggle" aria-label="Dark mode" title="Light / dark mode"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
           </div>
         </div>
         <div id="intro-image">
@@ -223,6 +227,16 @@
 
       update_isotope();
       $(window).on('load', function() { $grid.isotope('layout'); });
+
+      // Light/dark switch.
+      var root = document.documentElement, themeToggle = document.getElementById('theme-toggle');
+      themeToggle.setAttribute('aria-pressed', root.dataset.theme == 'dark');
+      themeToggle.addEventListener('click', function() {
+        var dark = root.dataset.theme != 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', dark);
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      });
 
       // Photo pop-ups.
       GLightbox({ loop: true });

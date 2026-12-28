@@ -46,12 +46,26 @@ table {
 
 /**************************************************/
 
+/* Colors. Change them here: the first set is light mode, the second is dark mode. */
+:root {
+  color-scheme: light;
+  --bg: #f4f0e8; --text: #1f1c18; --muted: #6d6555; --faint: #857a67; --line: #d9d0bf;
+  --accent: #ac5d00; --accent-strong: #b85e00; --accent-hover: #e07b00; --underline: #525252; --blue: #3f6f8c;
+  --btn-border: #000; --btn-shadow: rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16130f; --text: #ece5d8; --muted: #b3a994; --faint: #9c917d; --line: #3d372e;
+  --accent: #f0973a; --accent-strong: #f0973a; --accent-hover: #ffb765; --underline: #8a8170; --blue: #86b6d2;
+  --btn-border: #8a8170; --btn-shadow: rgba(236, 229, 216, 0.4);
+}
+
 #body{
   font-family: 'Asap', roboto, sans-serif;
   font-size: 1em;
   line-height: 1.5em;
-  color: #1f1c18;
-  background: #f4f0e8;
+  color: var(--text);
+  background: var(--bg);
 }
 
 #main {
@@ -62,16 +76,16 @@ table {
 }
 
 a {
-  color: #ac5d00;
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: #525252;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: #e07b00;
-  text-decoration-color: #e07b00;
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
 }
 
 i {
@@ -130,11 +144,11 @@ h2 {
   font-size: 1.6em;
   line-height: 2.4em;
   margin-top: 0.5em;
-  color: #6d6555;
+  color: var(--muted);
 }
 
 .selected h2 {
-  color: #1f1c18;
+  color: var(--text);
 }
 
 .button {
@@ -142,7 +156,7 @@ h2 {
   cursor: pointer;
   border: none;
   background: none;
-  color: #6d6555;
+  color: var(--muted);
   font-size: 1.6em;
   line-height: 2.4em;
   margin-top: 0.5em;
@@ -152,12 +166,12 @@ h2 {
 }
 
 .button:hover {
-  color: #1f1c18;
+  color: var(--text);
 }
 
 .button:active,
 .button.is-checked {
-  color: #1f1c18;
+  color: var(--text);
 }
 
 .button-group:after {
@@ -194,7 +208,7 @@ h2 {
 .list-item p.date {
   display: inline-block;
   width: 3em;
-  color: #6d6555;
+  color: var(--muted);
 }
 
 /**************************************************/
@@ -237,11 +251,11 @@ h2 {
 }
 
 .toggle-button a {
-  color: #6d6555;
+  color: var(--muted);
 }
 
 .toggle-button a:hover {
-  color: #b85e00;
+  color: var(--accent-strong);
 }
 
 /**************************************************/
@@ -284,7 +298,7 @@ h3 {
 .publication p {
   font-size: 1em;
   line-height: 1.5em;
-  color: #6d6555;
+  color: var(--muted);
 }
 
 .project-description {
@@ -296,7 +310,7 @@ h3 {
 /* Subtle footer at the bottom of the page. */
 
 #footer {
-  color: #6d6555;
+  color: var(--muted);
   position: absolute;
   bottom: 0;
   line-height: 2.5em;
@@ -306,15 +320,15 @@ h3 {
 /* Additions to Andy Zeng's template. */
 
 .button { font-family: inherit; border-bottom: 3px solid transparent; line-height: 1.8em; }
-.button:hover { color: #b85e00; }
-.button.is-checked { color: #1f1c18; border-bottom-color: #b85e00; }
+.button:hover { color: var(--accent-strong); }
+.button.is-checked { color: var(--text); border-bottom-color: var(--accent-strong); }
 
 /* Profile links: button style from github.com/sagarreddypatil/portfolio-website */
 .profile-links { display: flex; flex-wrap: wrap; gap: 0.9em; margin-top: 1.5em; }
 .profile-links a {
   display: inline-block; min-width: 7.5em; padding: 0.2em 1em; text-align: center;
   font-weight: 500; color: #fff; text-decoration: none;
-  border: 1px solid #000; box-shadow: 3px 3px 0 1px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--btn-border); box-shadow: 3px 3px 0 1px var(--btn-shadow);
 }
 .profile-links a[href*="linkedin"] { background: #0077b5; }
 .profile-links a[href*="github"] { background: #24292f; }
@@ -323,38 +337,49 @@ h3 {
 .profile-links a[href]:hover { background: #fff; color: #b85e00; }
 .profile-links i { font-style: normal; margin-right: 0.4em; }
 
+/* Light/dark switch: moon in light mode, sun in dark mode */
+#theme-toggle {
+  width: 2.2em; padding: 0; font: inherit; text-align: center; cursor: pointer;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--btn-border); box-shadow: 3px 3px 0 1px var(--btn-shadow);
+}
+#theme-toggle:hover { color: var(--bg); background: var(--text); }
+#theme-toggle i { margin: 0; }
+[data-theme="dark"] #theme-toggle .fa-moon, :root:not([data-theme="dark"]) #theme-toggle .fa-sun { display: none; }
+[data-theme="dark"] .job > img { background: #fff; }
+
 /* Still image that swaps to a GIF on hover */
 .thumbnail, .thumbnail:hover { border: none; }
 .thumbnail { display: grid; }
 .thumbnail img { grid-area: 1 / 1; aspect-ratio: 4 / 3; object-fit: cover; }
 .thumbnail .gif { opacity: 0; }
 .publication:hover .gif { opacity: 1; }
-.honor { color: #3f6f8c; }
-.publication p.blurb { color: #1f1c18; }
+.honor { color: var(--blue); }
+.publication p.blurb { color: var(--text); }
 
 /* Timeline under the bio */
 #timeline { margin-top: 2.2em; }
-#timeline h2 { margin: 0 0 0.8em; font-size: 1.3em; line-height: 1.4em; font-weight: 600; color: #1f1c18; }
-#timeline ol { margin-left: 5px; border-left: 1px solid #d9d0bf; }
+#timeline h2 { margin: 0 0 0.8em; font-size: 1.3em; line-height: 1.4em; font-weight: 600; color: var(--text); }
+#timeline ol { margin-left: 5px; border-left: 1px solid var(--line); }
 #timeline li { position: relative; padding: 0 0 1em 1.2em; line-height: 1.5em; }
 #timeline li:last-child { padding-bottom: 0; }
-#timeline li::before { content: ''; position: absolute; left: -6px; top: 0.4em; width: 11px; height: 11px; border-radius: 50%; background: #d9d0bf; }
-#timeline .when { display: block; font-size: 0.85em; line-height: 1.5em; color: #6d6555; }
-#timeline li:first-child::before { background: #ac5d00; }
-#timeline li:first-child .when { color: #ac5d00; }
+#timeline li::before { content: ''; position: absolute; left: -6px; top: 0.4em; width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+#timeline .when { display: block; font-size: 0.85em; line-height: 1.5em; color: var(--muted); }
+#timeline li:first-child::before { background: var(--accent); }
+#timeline li:first-child .when { color: var(--accent); }
 #filters { margin-top: 1em; }
 
 /* Experience */
-.job { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
-.job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
+.job { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid var(--line); }
+.job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid var(--line); }
 .job b { font-size: 1.1em; }
-.job .when { color: #6d6555; }
+.job .when { color: var(--muted); }
 .job .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; }
 /* Each role sits under the organization, with a divider above it */
 .job { padding-bottom: 0.4em; }
 .job .org { display: flex; justify-content: space-between; gap: 0 1em; margin-bottom: 0.5em; }
-.job .where { color: #6d6555; white-space: nowrap; }
-.job .role { border-top: 1px solid #d9d0bf; padding: 0.5em 0; }
+.job .where { color: var(--muted); white-space: nowrap; }
+.job .role { border-top: 1px solid var(--line); padding: 0.5em 0; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
@@ -362,11 +387,11 @@ h3 {
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 0.4em; }
 .course { display: grid; grid-template-columns: 7em 1fr; width: 100%; line-height: 1.5em; margin-top: 0.4em; }
 /* Subject heading with a divider, on the first course of each group */
-.course .group { grid-column: 1 / -1; font-size: 1.1em; font-weight: 700; border-bottom: 1px solid #d9d0bf; padding-bottom: 0.3em; margin: 0.9em 0 0.5em; }
+.course .group { grid-column: 1 / -1; font-size: 1.1em; font-weight: 700; border-bottom: 1px solid var(--line); padding-bottom: 0.3em; margin: 0.9em 0 0.5em; }
 
-.by { color: #857a67; }
+.by { color: var(--faint); }
 .course .note { grid-column: 1 / -1; margin-top: 1em; }
-.course sup { font-size: 0.75em; line-height: 0; vertical-align: 0.4em; color: #857a67; }
+.course sup { font-size: 0.75em; line-height: 0; vertical-align: 0.4em; color: var(--faint); }
 
 /* Phones (the original template is fixed at 1000px) */
 @media (max-width: 1040px) {
