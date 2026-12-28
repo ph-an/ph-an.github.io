@@ -330,6 +330,18 @@ h3 {
 .publication:hover .gif { opacity: 1; }
 .publication p.blurb { color: #1f1c18; }
 
+/* Timeline under the bio */
+#timeline { margin-top: 2.2em; }
+#timeline h2 { margin: 0 0 0.8em; font-size: 1.3em; line-height: 1.4em; font-weight: 600; color: #1f1c18; }
+#timeline ol { margin-left: 5px; border-left: 1px solid #d9d0bf; }
+#timeline li { position: relative; padding: 0 0 1em 1.2em; line-height: 1.5em; }
+#timeline li:last-child { padding-bottom: 0; }
+#timeline li::before { content: ''; position: absolute; left: -6px; top: 0.4em; width: 11px; height: 11px; border-radius: 50%; background: #d9d0bf; }
+#timeline .when { display: block; font-size: 0.85em; line-height: 1.5em; color: #6d6555; }
+#timeline li:first-child::before { background: #ac5d00; }
+#timeline li:first-child .when { color: #ac5d00; }
+#filters { margin-top: 1em; }
+
 /* Experience */
 .job { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
 .job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
