@@ -1,12 +1,6 @@
 # Tommy Phan's website
 
-Plain HTML and CSS, so there's nothing to build. Open `index.html` to preview it; GitHub Pages serves it as is.
-
-## Editing
-- **Text:** edit `index.html`. Each tab is a run of `list-item` blocks, labelled with a comment.
-- **Your photo:** add it to `images/` and point the `intro-image` tag at it.
-- **Experience logos:** square images named `images/logo-*.png`.
-- **Life photos:** each photo is a link and an image pointing at the same file in `images/`.
+My personal website, live at [ph-an.github.io](https://ph-an.github.io/).
 
 ## Credits
 - Template: [Andy Zeng](https://github.com/andyzeng/andyzeng.github.io), itself inspired by [Jon Barron](https://jonbarron.info/)
