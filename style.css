@@ -348,7 +348,7 @@ h3 {
 .job { display: grid; grid-template-columns: 3.5em 1fr; gap: 0 1.2em; line-height: 1.5em; padding-bottom: 1.2em; border-bottom: 1px solid #d9d0bf; }
 .job > img { width: 3.5em; height: 3.5em; border-radius: 6px; border: 1px solid #d9d0bf; }
 .job b { font-size: 1.1em; }
-.job .when, .course .group { color: #6d6555; }
+.job .when { color: #6d6555; }
 .job .role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1em; }
 /* Each role sits under the organization, with a divider above it */
 .job { padding-bottom: 0.4em; }
@@ -360,10 +360,12 @@ h3 {
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
 .photo a, .photo a:hover { border: none; }
 .photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 0.4em; }
-.course { display: grid; grid-template-columns: 10.4em 5.4em 1fr; line-height: 1.5em; margin-top: 0.4em; }
+.course { display: grid; grid-template-columns: 7em 1fr; width: 100%; line-height: 1.5em; margin-top: 0.4em; }
+/* Subject heading with a divider, on the first course of each group */
+.course .group { grid-column: 1 / -1; font-size: 1.1em; font-weight: 700; border-bottom: 1px solid #d9d0bf; padding-bottom: 0.3em; margin: 0.9em 0 0.5em; }
 
 .by { color: #857a67; }
-.course .note { grid-column: 2 / -1; }
+.course .note { grid-column: 1 / -1; margin-top: 1em; }
 .course sup { font-size: 0.75em; line-height: 0; vertical-align: 0.4em; color: #857a67; }
 
 /* Phones (the original template is fixed at 1000px) */
@@ -378,9 +380,6 @@ h3 {
   .project-description { width: 100%; float: none; }
   .job .role, .job .org { flex-direction: column; }
   .photo { width: 48%; }
-  .course { grid-template-columns: 7em 1fr; }
-  .course .group, .course .note { grid-column: 1 / -1; }
-  .course .group:not(:empty) { margin-top: 0.8em; }
   #footer { position: static; }
 }
 @media (hover: none) { .thumbnail .gif { opacity: 1; } }
