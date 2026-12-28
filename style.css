@@ -341,7 +341,6 @@ h3 {
 .job .org { display: flex; justify-content: space-between; gap: 0 1em; margin-bottom: 0.5em; }
 .job .where { color: #6d6555; white-space: nowrap; }
 .job .role { border-top: 1px solid #d9d0bf; padding: 0.5em 0; }
-.job .role span:first-child { font-weight: 500; }
 
 /* Life and coursework */
 .photo { width: 31.3%; margin-right: 2%; line-height: 1.5em; }
