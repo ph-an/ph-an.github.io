@@ -329,6 +329,7 @@ h3 {
 .thumbnail img { grid-area: 1 / 1; aspect-ratio: 4 / 3; object-fit: cover; }
 .thumbnail .gif { opacity: 0; }
 .publication:hover .gif { opacity: 1; }
+.honor { color: #3f6f8c; }
 .publication p.blurb { color: #1f1c18; }
 
 /* Timeline under the bio */
