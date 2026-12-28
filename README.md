@@ -1,6 +1,6 @@
 # Tommy Phan's website
 
-My personal website, live at [ph-an.github.io](https://ph-an.github.io/).
+My personal website, live at [tommyphan.com](https://tommyphan.com/).
 
 ## Credits
 - Template: [Andy Zeng](https://github.com/andyzeng/andyzeng.github.io), itself inspired by [Jon Barron](https://jonbarron.info/)
